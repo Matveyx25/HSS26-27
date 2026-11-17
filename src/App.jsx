@@ -1,26 +1,40 @@
-import React, { useState } from 'react'
-import { Button } from './components/Button/Button'
-import { Input } from './components/Input/Input'
-import { Playground } from './components/Playground/Playground'
-import { Player } from './components/Player/Player'
+import { useState } from 'react'
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import { HomePage } from './pages/HomePage'
+import { AboutPage } from './pages/AboutPage'
 
-export const App = () => {
-	const [top, setTop] = useState(0)
-	const [left, setLeft] = useState(0)
+function App() {
+  return (
+		<BrowserRouter>
+			<div className="page">
+				<header>
+					<span>
+						ЛОГОТИП
+					</span>
 
-	const onBottom = () => {
-		setTop(prev => prev + 10)
-	} 
+					<NavLink to={'/'}>
+						Home
+					</NavLink>
+					<NavLink to={'/about'}>
+						About
+					</NavLink>
+				</header>
 
-	return (
-		<div>
-			<Playground/>
-			<Player top={top} left={left}/>
+				<div className="content">
+					<Routes>
+						<Route path='/' element={<HomePage/>}/>
+						<Route path='/about' element={<AboutPage/>}/>
+					</Routes>
+				</div>
 
-			<Button label="up"/>
-			<Button label="left"/>
-			<Button label='right'/>
-			<Button label="bottom" onClick={onBottom}/>
-		</div>
-	)
+				<footer>
+					<span>
+						ЛОГОТИП
+					</span>
+				</footer>
+			</div>
+	 </BrowserRouter>
+  )
 }
+
+export default App
