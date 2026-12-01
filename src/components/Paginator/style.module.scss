@@ -1,0 +1,31 @@
+.pageButton{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 8px;
+	background: none;
+	cursor: pointer;
+	&:hover{
+		transition: .4s;
+		background: #eee;
+	}
+	&.currentButton{
+		background: #5a5151;
+	}
+}
+
+.arrowButton{
+	&:disabled{
+		opacity: .6;
+		cursor: not-allowed;
+	}
+}
+
+.wrapper{
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	margin: 24px auto;
+}

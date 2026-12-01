@@ -5,7 +5,7 @@ const instance = axios.create({
 })
 
 export const mainApi = {
-	getAllCharacter() {
-		return instance.get("/character")
+	getAllCharacter(page) {
+		return instance.get("/character", {params: {page}})
 	}
 }

@@ -45,3 +45,13 @@ header, footer{
 	flex-grow: 1;
 	min-height: 100%;
 }
+
+.collumns{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.page{
+	display: flex;
+	flex-direction: column;
+}
